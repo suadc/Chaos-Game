@@ -4,6 +4,7 @@
 #include <iostream>
 #include <sstream>
 #include <vector>
+#include <ctime>
 
 //Make the code easier to type with "using namespace"
 using namespace sf;
@@ -11,10 +12,19 @@ using namespace std;
 
 int main()
 {
+	srand(time(0));
 	// Create a video mode object
 	VideoMode vm(1920, 1080);
 	// Create and open a window for the game
 	RenderWindow window(vm, "Chaos Game!!", Style::Default);
+	Font font;
+	font.loadFromFile("arial.ttf");
+	Text instructions;
+	instructions.setFont(font);
+	instructions.setCharacterSize(30);
+	instructions.setFillColor(Color::White);
+	instructions.setPosition(20,20);
+	instructions.setString("Click 3 vertices");
 
 	bool start = false;
 	vector<Vector2f> vertices;
@@ -72,8 +82,23 @@ int main()
 		    ///generate more point(s)
 		    ///select random vertex
 		    ///calculate midpoint between random vertex and the last point in the vector
-		    ///push back the newly generated coord.
+		    ///push back the newly generated coord
+			for(int i = 0; i < 100; i++)
+				{
+					// Random vertex
+					int randomVertex = rand() % 3;
+					// Last generated point
+					Vector2f lastPoint = points.back();
+					// Selected vertex
+					Vector2f targetVertex = vertices[randomVertex];
+					// Midpoint
+					Vector2f newPoint;
+					newPoint.x = (lastPoint.x + targetVertex.x) / 2.0f;
+					newPoint.y = (lastPoint.y + targetVertex.y) / 2.0f;
+					points.push_back(newPoint);
+				}
 		}
+	
 	
 		/* suad!
 		****************************************
