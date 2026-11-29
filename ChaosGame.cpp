@@ -48,7 +48,7 @@ int main()
 			    }
 			    else if(points.size() == 0)
 			    {
-				///fourth click
+				///fourth click (suad!)
 				///push back to points vector
 			    }
 			}
@@ -72,7 +72,7 @@ int main()
 		    ///push back the newly generated coord.
 		}
 	
-		/*
+		/* suad!
 		****************************************
 		Draw
 		****************************************
