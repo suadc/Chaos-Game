@@ -5,6 +5,7 @@
 #include <sstream>
 #include <vector>
 #include <ctime>
+#include <cstdlib>
 
 //Make the code easier to type with "using namespace"
 using namespace sf;
@@ -90,7 +91,7 @@ int main()
 		****************************************
 		*/
 	
-		if(points.size() > 0)
+		if(start)
 		{
 		    ///generate more point(s)
 		    ///select random vertex
