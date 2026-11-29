@@ -24,7 +24,7 @@ int main()
 	instructions.setCharacterSize(30);
 	instructions.setFillColor(Color::White);
 	instructions.setPosition(20,20);
-	instructions.setString("Click 3 vertices");
+	instructions.setString("Click 3 points to create the triangle vertices");
 
 	bool start = false;
 	vector<Vector2f> vertices;
@@ -56,16 +56,29 @@ int main()
 			    if(vertices.size() < 3)
 			    {
 				vertices.push_back(Vector2f(event.mouseButton.x, event.mouseButton.y));
+					if(vertices.size() == 1)
+					{
+						instructions.setString("Click vertex 2");
+					}
+					else if(vertices.size() == 2)
+					{
+						instructions.setString("Click vertex 3");
+					}
+					else if(vertices.size() == 3)
+					{
+						instructions.setString("Click a fourth point to start the algorithm");
+					}
 			    }
 			    else if(points.size() == 0)
 			    {
 				///fourth click (suad!)
 				///push back to points vector
 					points.push_back(Vector2f(event.mouseButton.x, event.mouseButton.y));
+					instructions.setString("Generating Sierpinski Triangle...");
 					start = true;
 			    }
 			}
-		    }
+			}
 		}
 		if (Keyboard::isKeyPressed(Keyboard::Escape))
 		{
@@ -85,13 +98,13 @@ int main()
 		    ///push back the newly generated coord
 			for(int i = 0; i < 100; i++)
 				{
-					// Random vertex
+					
 					int randomVertex = rand() % 3;
-					// Last generated point
+
 					Vector2f lastPoint = points.back();
-					// Selected vertex
+					
 					Vector2f targetVertex = vertices[randomVertex];
-					// Midpoint
+					
 					Vector2f newPoint;
 					newPoint.x = (lastPoint.x + targetVertex.x) / 2.0f;
 					newPoint.y = (lastPoint.y + targetVertex.y) / 2.0f;
@@ -124,7 +137,7 @@ int main()
 
 		
 
-		
+		window.draw(instructions);
 		window.display();
 	}
 }
