@@ -15,7 +15,8 @@ int main()
 	VideoMode vm(1920, 1080);
 	// Create and open a window for the game
 	RenderWindow window(vm, "Chaos Game!!", Style::Default);
-	
+
+	bool start = false;
 	vector<Vector2f> vertices;
 	vector<Vector2f> points;
 
@@ -50,6 +51,8 @@ int main()
 			    {
 				///fourth click (suad!)
 				///push back to points vector
+					points.push_back(Vector2f(event.mouseButton.x, event.mouseButton.y));
+					start = true;
 			    }
 			}
 		    }
@@ -86,6 +89,17 @@ int main()
 		    window.draw(rect);
 		}
 		///TODO:  Draw points
+		for(int i = 0; i < points.size(); i++)
+		{
+			CircleShape dot(3);
+			dot.setPosition(points[i].x, points[i].y);
+			dot.setFillColor(Color::Red);
+			window.draw(dot);
+		}
+
+		
+
+		
 		window.display();
 	}
 }
