@@ -12,7 +12,7 @@ $(TARGET): $(OBJ_FILES)
 $(OBJ_DIR)/%.o: $(SRC_DIR)/%.cpp
     g++ $(CXXFLAGS) -c -o $@ $<
 
-run:
+run: $(TARGET)
     ./$(TARGET)
 
 clean:
